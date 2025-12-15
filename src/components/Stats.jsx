@@ -1,19 +1,35 @@
 import Avatar from "./Avatar.jsx";
-import {useContext} from "react";
-import {ShmitterContext} from "../utils/context.js";
+import {useDispatch, useSelector} from "react-redux";
+import {changeStatFollowers, changeStatFollowing} from "../actions/accountActions.js";
 
 const Stats = () => {
-    const {user, stats} = useContext(ShmitterContext)
+    // const {user, stats} = useContext(ShmitterContext)
+    const name = useSelector(state => state.name)
+    const followers = useSelector(state => state.followers)
+    const following = useSelector(state => state.following)
+    const dispatch = useDispatch();
 
     return (
         <div className={'user-stats'}>
             <div>
-                <Avatar user={user}/>
-                {user.name}
+                <Avatar/>
+                {name}
             </div>
             <div className={'stats'}>
-                <div>Followers: {stats.followers}</div>
-                <div>Following: {stats.following}</div>
+                <div onContextMenu={(e) => {
+                    e.preventDefault();
+                   dispatch(changeStatFollowers(-1));
+                }} onClick={()=>{
+                    dispatch(changeStatFollowers(1));}}
+                >Followers: {followers}</div>
+                <div onContextMenu={(e) => {
+                    e.preventDefault();
+                    dispatch(changeStatFollowing(-1));
+                }}
+                     onClick={()=>{
+                         dispatch(changeStatFollowing(1));}}
+
+                >Following: {following}</div>
             </div>
         </div>
     )
